@@ -61,10 +61,10 @@ Everything is included, so it works offline from the first start.
 
 **Step 4. Unzip it.** Open your Downloads folder, right-click the zip, choose **Extract All**, then click **Extract**.
 
-**Step 5. Open the new folder and double-click `FillerWordTracker.exe`.** Keep it in that folder, because it needs the files next to it.
+**Step 5. Open the new folder and double-click `Start Filler Word Tracker`.** Keep everything in that folder together.
 
 > [!NOTE]
-> Windows may show a blue "Windows protected your PC" box, because the app isn't signed by a registered publisher. If you're happy to run it, click **More info**, then **Run anyway**.
+> The app runs on the official Python program, signed by the Python Software Foundation, and every build is scanned with Microsoft Defender before it's uploaded. Your browser or Windows may still ask if you trust it, because it's new. If a warning names a specific threat, don't run it, and [open an issue](https://github.com/rashwab/filler-word-tracker/issues).
 
 Now go to [First start](#first-start).
 
@@ -112,7 +112,7 @@ Next time, just double-click `run.bat` again.
 | 🕛 | Resets itself every day |
 | ➕ | Add your own words and phrases |
 | 📝 | Shows the last thing it heard |
-| 🖱️ | Clicks go straight through the flash |
+| 🖱️ | Never takes you out of what you're doing: clicks go straight through |
 | 🔒 | No account, no cloud |
 
 <br clear="right">
