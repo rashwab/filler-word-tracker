@@ -26,6 +26,7 @@ jobs:
           --add-data "filler_tracker/fonts;filler_tracker/fonts"
           --add-data "model;model"
           --add-data "MODEL-CREDITS.txt;."
+          --add-data "LICENSE;."
           --collect-all sherpa_onnx --collect-all sounddevice
           filler_tracker/__main__.py
       - name: Check the model is inside the app

@@ -16,7 +16,8 @@
 [Settings](#settings) •
 [Accuracy](#accuracy) •
 [How it works](#how-it-works) •
-[Credits](#credits)
+[Credits](#credits) •
+[License](#license)
 
 </div>
 
@@ -170,3 +171,7 @@ To run the tests, use `pip install pytest`, then `python -m pytest`.
 | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | Runs the speech model |
 | [Barlow](https://github.com/jpt/barlow) | Font (SIL Open Font License) |
 | [ArminC AutoExec](https://github.com/ArmynC/ArminC-AutoExec) | README layout inspiration |
+
+## License
+
+The code is under the [MIT License](LICENSE). The speech model and fonts keep their own licenses, listed in [Credits](#credits).
