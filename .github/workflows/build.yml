@@ -12,14 +12,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt pytest pyinstaller
+      - run: pip install -r requirements.txt pytest
+      - name: Compile PyInstaller's launcher instead of using the shared one antivirus tools distrust
+        shell: bash
+        run: PYINSTALLER_COMPILE_BOOTLOADER=1 pip install --no-binary pyinstaller pyinstaller
       - name: Get the speech model
         run: python -c "from pathlib import Path; from filler_tracker.model import ensure_model; Path('model').mkdir(); ensure_model(Path('model'))"
       - run: python -m pytest -q
         env:
           RUN_SPEECH_TEST: "1"
       - run: >
-          pyinstaller --noconfirm --windowed --name FillerWordTracker
+          pyinstaller --noconfirm --windowed --name FillerWordTracker --version-file version-info.txt
           --add-data "filler_tracker/fonts;filler_tracker/fonts"
           --add-data "model;model"
           --add-data "MODEL-CREDITS.txt;."
@@ -28,6 +31,13 @@ jobs:
       - name: Check the model is inside the app
         shell: bash
         run: test -s dist/FillerWordTracker/_internal/model/*/encoder.onnx
+      - name: Scan with Microsoft Defender
+        shell: pwsh
+        run: |
+          $defender = "C:\Program Files\Windows Defender\MpCmdRun.exe"
+          & $defender -SignatureUpdate
+          & $defender -Scan -ScanType 3 -File "$pwd\dist\FillerWordTracker" -DisableRemediation
+          if ($LASTEXITCODE -ne 0) { throw "Defender flagged the build or could not scan it" }
       - uses: actions/upload-artifact@v4
         with:
           name: FillerWordTracker-windows
