@@ -34,8 +34,8 @@ Every word gets its own **tally** for the day, and the counts go back to zero at
 Your audio is processed **on your PC**. It is never saved or uploaded.
 
 <p align="center">
-<img src="docs/flash.png" alt="Red screen with the word bro in quotes" width="640"><br>
-<em>What you see when you slip up</em>
+<img src="docs/demo.gif" alt="Demo: each filler word turns the screen red and adds one to the count" width="760"><br>
+<em>The app reacting to a recorded clip (this GIF flashes red)</em>
 </p>
 
 </td>
