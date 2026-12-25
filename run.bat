@@ -1,14 +1,15 @@
 @echo off
 cd /d "%~dp0"
-if not exist .venv\ready (
-  echo First run: installing, this takes a few minutes...
+fc /b requirements.txt .venv\installed.txt >nul 2>&1
+if errorlevel 1 (
+  echo Installing, this takes a few minutes...
   py -3 -m venv .venv || goto :fail
   .venv\Scripts\python -m pip install -r requirements.txt || goto :fail
-  echo ok> .venv\ready
+  copy /y requirements.txt .venv\installed.txt >nul
 )
 start "" .venv\Scripts\pythonw -m filler_tracker
 exit /b
 :fail
 echo.
-echo Setup failed. Install 64-bit Python 3.11 to 3.13 from python.org, then run this again.
+echo Setup failed. Install 64-bit Python 3.11 or newer from python.org, then run this again.
 pause

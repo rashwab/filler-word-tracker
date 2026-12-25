@@ -13,14 +13,21 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt pytest pyinstaller
+      - name: Get the speech model
+        run: python -c "from pathlib import Path; from filler_tracker.model import ensure_model; Path('model').mkdir(); ensure_model(Path('model'))"
       - run: python -m pytest -q
         env:
           RUN_SPEECH_TEST: "1"
       - run: >
           pyinstaller --noconfirm --windowed --name FillerWordTracker
           --add-data "filler_tracker/fonts;filler_tracker/fonts"
+          --add-data "model;model"
+          --add-data "MODEL-CREDITS.txt;."
           --collect-all sherpa_onnx --collect-all sounddevice
           filler_tracker/__main__.py
+      - name: Check the model is inside the app
+        shell: bash
+        run: test -s dist/FillerWordTracker/_internal/model/*/encoder.onnx
       - uses: actions/upload-artifact@v4
         with:
           name: FillerWordTracker-windows

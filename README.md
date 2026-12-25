@@ -50,6 +50,8 @@ You need a Windows PC with a microphone. Pick **one** of the two ways below.
 
 ### Way 1: Download the app (easiest)
 
+Everything is included, so it works offline from the first start.
+
 **Step 1. Sign in to GitHub.** The download only shows when you're signed in.
 
 **Step 2. Open the [builds page](https://github.com/rashwab/filler-word-tracker/actions/workflows/build.yml?query=branch%3Amain+is%3Asuccess)** and click the **top** build in the list.
@@ -81,7 +83,7 @@ Next time, just double-click `run.bat` again.
 
 **Step 1. Plug in your mic** and click **Start listening**.
 
-**Step 2. Wait for the speech model.** It downloads once (55 MB). When the top left says **Listening**, it's ready.
+**Step 2. Wait a few seconds.** When the top left says **Listening**, it's ready. If you used Way 2, it downloads a 55 MB speech model the first time.
 
 **Step 3. Talk.** The small bar next to "Listening" moves when the mic hears you.
 
@@ -91,11 +93,11 @@ Next time, just double-click `run.bat` again.
 
 | Problem | Fix |
 |---|---|
-| The bar doesn't move | Click **Settings** and pick your mic by name instead of "Windows default" |
+| The bar doesn't move | Click **Settings** and pick your mic by name instead of "System default" |
 | The bar still doesn't move | In Windows, open **Settings → Privacy & security → Microphone**. Turn on **Microphone access** and **Let desktop apps access your microphone** |
 | The bar moves but words get missed | Speak closer to the mic, or set **Sensitivity** to High |
 | It counts, but you see no flash | Your game is in exclusive fullscreen. Switch it to borderless windowed |
-| The model won't download | Check your internet, then click **Start listening** again |
+| The speech model won't download (Way 2) | Check your internet, then click **Start listening** again. Or use Way 1, which has it built in |
 
 ## Features
 
@@ -130,7 +132,7 @@ Add or remove any word in the main window. Phrases like "you know" work too.
 
 | Setting | Default | What it does |
 |---|---|---|
-| Microphone | Windows default | Picks which mic to listen to |
+| Microphone | System default | Picks which mic to listen to |
 | Sensitivity | Normal | High catches more "um" and "uh", with more false alarms |
 | Reset counts at | 00:00 | Use 12:00 for noon |
 | Flash strength | 75% | How solid the red is |
@@ -164,7 +166,7 @@ To run the tests, use `pip install pytest`, then `python -m pytest`.
 
 | | |
 |---|---|
-| [Kroko-ASR](https://huggingface.co/Banafo/Kroko-ASR) by Banafo | Speech model (CC-BY-SA), downloaded on first start |
+| [Kroko-ASR](https://huggingface.co/Banafo/Kroko-ASR) by Banafo | Speech model (CC-BY-SA), included unmodified in the app download |
 | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | Runs the speech model |
 | [Barlow](https://github.com/jpt/barlow) | Font (SIL Open Font License) |
 | [ArminC AutoExec](https://github.com/ArmynC/ArminC-AutoExec) | README layout inspiration |

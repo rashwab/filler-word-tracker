@@ -1,0 +1,6 @@
+The speech model in the "model" folder is the Kroko-ASR English community model
+by Banafo, licensed CC-BY-SA. It is included unmodified.
+
+Source:  https://huggingface.co/Banafo/Kroko-ASR
+Package: https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models
+License: https://creativecommons.org/licenses/by-sa/4.0/

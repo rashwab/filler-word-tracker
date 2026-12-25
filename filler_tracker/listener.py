@@ -49,8 +49,10 @@ class Listener(QThread):
             folder = ensure_model(self.model_root, self.progress.emit, lambda: self.stopping)
         except InterruptedError:
             return
-        except urllib.error.URLError:
-            self.failed.emit("Couldn't download the speech model. Check your internet, then press Start.")
+        except urllib.error.URLError as e:
+            print("Model download failed:", e.reason)
+            self.failed.emit(f"Couldn't download the speech model ({e.reason}). "
+                             "Check your internet, then press Start.")
             return
         except OSError as e:
             self.failed.emit(str(e))

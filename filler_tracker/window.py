@@ -96,7 +96,7 @@ class Settings(QDialog):
         self.setWindowTitle("Settings")
         s = store.settings
         self.mic = QComboBox()
-        self.mic.addItem("Windows default", "")
+        self.mic.addItem("System default", "")
         for name in microphones():
             self.mic.addItem(name, name)
         self.mic.setCurrentIndex(max(0, self.mic.findData(s["microphone"])))

@@ -15,6 +15,8 @@ class _Pane(QWidget):
                          | Qt.WindowType.WindowDoesNotAcceptFocus)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
+        # macOS hides tool windows of background apps unless told not to.
+        self.setAttribute(Qt.WidgetAttribute.WA_MacAlwaysShowToolWindow)
         self.setGeometry(screen.geometry())
         self.word, self.count, self.alpha, self.fade = "", 0, 0.75, 1.0
 
