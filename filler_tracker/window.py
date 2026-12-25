@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (QApplication, QComboBox, QDialog, QFormLayout, QF
 from .detector import normalise, phrase_key
 from .listener import Listener, microphones
 from .overlay import FlashOverlay
+from .sound import SOUNDS, SoundPlayer
 from .store import data_dir, next_reset
 
 LIGHT = dict(bg="#F4F5F8", ink="#15171C", soft="#5B6170", line="#D5D8E0", field="#FFFFFF",
@@ -111,8 +112,16 @@ class Settings(QDialog):
         self.flash = QSlider(Qt.Orientation.Horizontal)
         self.flash.setRange(30, 100)
         self.flash.setValue(s["flash_strength"])
-        test = QPushButton("Test flash")
-        test.clicked.connect(lambda: preview(self.flash.value()))
+        self.sound = QComboBox()
+        for key, label in SOUNDS.items():
+            self.sound.addItem(label, key)
+        self.sound.setCurrentIndex(max(0, self.sound.findData(s["sound"])))
+        self.volume = QSlider(Qt.Orientation.Horizontal)
+        self.volume.setRange(0, 100)
+        self.volume.setValue(s["volume"])
+        test = QPushButton("Test flash and sound")
+        test.clicked.connect(lambda: preview(self.flash.value(), self.sound.currentData(),
+                                             self.volume.value()))
         form = QFormLayout()
         form.setVerticalSpacing(14)
         form.setHorizontalSpacing(18)
@@ -120,6 +129,8 @@ class Settings(QDialog):
         form.addRow("Sensitivity", self.sensitivity)
         form.addRow("Reset counts at", self.reset)
         form.addRow("Flash strength", self.flash)
+        form.addRow("Sound", self.sound)
+        form.addRow("Volume", self.volume)
         form.addRow("", test)
         save, cancel = QPushButton("Save"), QPushButton("Cancel")
         save.setObjectName("main")
@@ -142,6 +153,7 @@ class MainWindow(QWidget):
         self.store, self.listener = store, None
         self.old_listeners = []
         self.overlay = FlashOverlay()
+        self.player = SoundPlayer()
         dark = QApplication.styleHints().colorScheme() == Qt.ColorScheme.Dark
         self.c = DARK if dark else LIGHT
         self.setWindowTitle("Filler Word Tracker")
@@ -273,7 +285,9 @@ class MainWindow(QWidget):
         if word not in self.store.settings["fillers"]:
             return
         count = self.store.add(word)
-        self.overlay.flash(word, count, self.store.settings["flash_strength"])
+        s = self.store.settings
+        self.overlay.flash(word, count, s["flash_strength"])
+        self.player.play(s["sound"], s["volume"])
         self.refresh()
 
     def add_word(self):
@@ -349,7 +363,11 @@ class MainWindow(QWidget):
             else html.escape(w) for w in words))
 
     def open_settings(self):
-        dialog = Settings(self.store, lambda s: self.overlay.flash("bro", 1, s), self)
+        def preview(strength, sound, volume):
+            self.overlay.flash("bro", 1, strength)
+            self.player.play(sound, volume)
+
+        dialog = Settings(self.store, preview, self)
         if not dialog.exec():
             return
         s = self.store.settings
@@ -357,6 +375,8 @@ class MainWindow(QWidget):
         s["microphone"] = dialog.mic.currentData()
         s["sensitivity"] = dialog.sensitivity.currentData()
         s["flash_strength"] = dialog.flash.value()
+        s["sound"] = dialog.sound.currentData()
+        s["volume"] = dialog.volume.value()
         if dialog.reset.time().toString("HH:mm") != s["reset_time"]:
             self.store.set_reset_time(dialog.reset.time().toString("HH:mm"))
         self.store.save()
@@ -370,4 +390,5 @@ class MainWindow(QWidget):
         for old in self.old_listeners:
             old.wait(5000)
         self.overlay._close()
+        self.player.close()
         event.accept()

@@ -10,6 +10,8 @@ DEFAULTS = {
     "reset_time": "00:00",
     "sensitivity": "normal",
     "flash_strength": 75,
+    "sound": "chime",
+    "volume": 60,
     "microphone": "",
 }
 

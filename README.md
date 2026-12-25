@@ -27,7 +27,7 @@
 <tr>
 <td>
 
-**Filler Word Tracker** listens to your mic. When someone says **"bro"**, **"like"**, **"uhm"**, **"uh"** or **"dude"**, the whole screen flashes **red** with the word in the middle.
+**Filler Word Tracker** listens to your mic. When someone says **"bro"**, **"like"**, **"uhm"**, **"uh"** or **"dude"**, the whole screen flashes **red** with the word in the middle and a **sound effect** plays.
 
 Every word gets its own **tally** for the day, and the counts go back to zero at **midnight**.
 
@@ -108,6 +108,7 @@ Next time, just double-click `run.bat` again.
 |:-:|---|
 | 🟥 | Full-screen flash on every monitor |
 | 💬 | The word you said, in quotes, dead centre |
+| 🔊 | A chime that climbs higher the more you slip up in a row |
 | 🔢 | Daily total, plus tally marks for each word |
 | 🕛 | Resets itself every day |
 | ➕ | Add your own words and phrases |
@@ -137,6 +138,8 @@ Add or remove any word in the main window. Phrases like "you know" work too.
 | Sensitivity | Normal | High catches more "um" and "uh", with more false alarms |
 | Reset counts at | 00:00 | Use 12:00 for noon |
 | Flash strength | 75% | How solid the red is |
+| Sound | Combo chime | Or pick Pop, Bass boom or Off |
+| Volume | 60% | How loud the sound is |
 
 ## Accuracy
 
