@@ -13,25 +13,25 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt pytest
-      - name: Compile PyInstaller's launcher instead of using the shared one antivirus tools distrust
-        shell: bash
-        run: PYINSTALLER_COMPILE_BOOTLOADER=1 pip install --no-binary pyinstaller pyinstaller
       - name: Get the speech model
         run: python -c "from pathlib import Path; from filler_tracker.model import ensure_model; Path('model').mkdir(); ensure_model(Path('model'))"
       - run: python -m pytest -q
         env:
           RUN_SPEECH_TEST: "1"
-      - run: >
-          pyinstaller --noconfirm --windowed --name FillerWordTracker --version-file version-info.txt
-          --add-data "filler_tracker/fonts;filler_tracker/fonts"
-          --add-data "model;model"
-          --add-data "MODEL-CREDITS.txt;."
-          --add-data "LICENSE;."
-          --collect-all sherpa_onnx --collect-all sounddevice
-          filler_tracker/__main__.py
-      - name: Check the model is inside the app
-        shell: bash
-        run: test -s dist/FillerWordTracker/_internal/model/*/encoder.onnx
+      - name: Build the app folder
+        shell: pwsh
+        run: ./packaging/build_windows.ps1
+      - name: Run the finished app and check the flash
+        shell: pwsh
+        run: |
+          Copy-Item tests/windows_check.py dist/FillerWordTracker/
+          Push-Location dist/FillerWordTracker
+          ./python/python.exe -B windows_check.py
+          $code = $LASTEXITCODE
+          Pop-Location
+          Move-Item dist/FillerWordTracker/flash-on-windows.png . -ErrorAction SilentlyContinue
+          Remove-Item dist/FillerWordTracker/windows_check.py
+          if ($code -ne 0) { throw "the app check failed" }
       - name: Scan with Microsoft Defender
         shell: pwsh
         run: |
@@ -39,6 +39,12 @@ jobs:
           & $defender -SignatureUpdate
           & $defender -Scan -ScanType 3 -File "$pwd\dist\FillerWordTracker" -DisableRemediation
           if ($LASTEXITCODE -ne 0) { throw "Defender flagged the build or could not scan it" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flash-check
+          path: flash-on-windows.png
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: FillerWordTracker-windows

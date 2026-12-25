@@ -1,4 +1,6 @@
 """The full-screen red flash. Click-through, on every monitor, never takes focus."""
+import sys
+
 from PySide6.QtCore import QElapsedTimer, QRectF, Qt, QTimer
 from PySide6.QtGui import QColor, QFont, QFontMetricsF, QGuiApplication, QPainter
 from PySide6.QtWidgets import QWidget
@@ -6,6 +8,26 @@ from PySide6.QtWidgets import QWidget
 HOLD_MS = 550
 FADE_MS = 450
 MIN_GAP_MS = 400   # words closer than this swap the text without re-flashing (seizure safety)
+
+
+def _pin_to_current_space(pane):
+    """macOS only: show over full-screen apps in place, instead of swiping to another desktop."""
+    if sys.platform != "darwin" or QGuiApplication.platformName() != "cocoa":
+        return
+    import AppKit
+    import objc
+    window = objc.objc_object(c_void_p=int(pane.winId())).window()
+    if window is None:
+        return
+    window.setCollectionBehavior_(AppKit.NSWindowCollectionBehaviorCanJoinAllSpaces
+                                  | AppKit.NSWindowCollectionBehaviorFullScreenAuxiliary
+                                  | AppKit.NSWindowCollectionBehaviorStationary
+                                  | AppKit.NSWindowCollectionBehaviorIgnoresCycle)
+    window.setLevel_(AppKit.NSScreenSaverWindowLevel)
+    window.setHidesOnDeactivate_(False)
+    window.setAnimationBehavior_(AppKit.NSWindowAnimationBehaviorNone)
+    if window.isKindOfClass_(AppKit.NSPanel):
+        window.setStyleMask_(window.styleMask() | AppKit.NSWindowStyleMaskNonactivatingPanel)
 
 
 class _Pane(QWidget):
@@ -61,8 +83,11 @@ class FlashOverlay:
         for pane in self.panes:
             pane.word, pane.count, pane.alpha = word, count, strength / 100
             pane.fade = 1.0
-            pane.show()
-            pane.raise_()
+            if not pane.isVisible():
+                _pin_to_current_space(pane)   # before showing, so macOS never switches desktop
+                pane.show()
+                _pin_to_current_space(pane)   # Qt resets some of this when it shows the window
+                pane.raise_()
             pane.update()
         if not visible or self.clock.elapsed() > MIN_GAP_MS:
             self.clock.start()
