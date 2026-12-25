@@ -46,21 +46,56 @@ Your audio is processed **on your PC**. It is never saved or uploaded.
 
 ## Installation
 
-### Download the app
+You need a Windows PC with a microphone. Pick **one** of the two ways below.
 
-1. Open the [latest Windows builds](https://github.com/rashwab/filler-word-tracker/actions/workflows/build.yml) and click the top one with a green tick. You need to be signed in to GitHub.
-2. Under **Artifacts**, download `FillerWordTracker-windows`.
-3. Unzip it and run `FillerWordTracker.exe`.
-4. Press **Start listening**.
+### Way 1: Download the app (easiest)
 
-### Or run it with Python
+**Step 1. Sign in to GitHub.** The download only shows when you're signed in.
 
-1. Install 64-bit [Python](https://www.python.org/downloads/) 3.11 to 3.13.
-2. Download this repo and double-click `run.bat`.
-3. Press **Start listening**.
+**Step 2. Open the [builds page](https://github.com/rashwab/filler-word-tracker/actions/workflows/build.yml?query=branch%3Amain+is%3Asuccess)** and click the **top** build in the list.
+
+**Step 3. Scroll down to "Artifacts"** and click **FillerWordTracker-windows**. A zip file downloads.
+
+**Step 4. Unzip it.** Open your Downloads folder, right-click the zip, choose **Extract All**, then click **Extract**.
+
+**Step 5. Open the new folder and double-click `FillerWordTracker.exe`.** Keep it in that folder, because it needs the files next to it.
 
 > [!NOTE]
-> The first start downloads a 55 MB speech model. After that, it works offline.
+> Windows may show a blue "Windows protected your PC" box, because the app isn't signed by a registered publisher. If you're happy to run it, click **More info**, then **Run anyway**.
+
+Now go to [First start](#first-start).
+
+### Way 2: Run it with Python
+
+**Step 1. Install Python.** Get 64-bit Python 3.11 to 3.14 from [python.org](https://www.python.org/downloads/windows/).
+
+**Step 2. Download the code.** At the top of this page, click the green **Code** button, then **Download ZIP**.
+
+**Step 3. Unzip it.** Right-click the zip, choose **Extract All**, then click **Extract**.
+
+**Step 4. Open the folder and double-click `run.bat`.** The first time, a black window installs everything. Leave it alone for a few minutes. The app opens when it's done.
+
+Next time, just double-click `run.bat` again.
+
+### First start
+
+**Step 1. Plug in your mic** and click **Start listening**.
+
+**Step 2. Wait for the speech model.** It downloads once (55 MB). When the top left says **Listening**, it's ready.
+
+**Step 3. Talk.** The small bar next to "Listening" moves when the mic hears you.
+
+**Step 4. Say "bro".** The screen flashes red and the count goes up by one.
+
+### If it doesn't hear you
+
+| Problem | Fix |
+|---|---|
+| The bar doesn't move | Click **Settings** and pick your mic by name instead of "Windows default" |
+| The bar still doesn't move | In Windows, open **Settings → Privacy & security → Microphone**. Turn on **Microphone access** and **Let desktop apps access your microphone** |
+| The bar moves but words get missed | Speak closer to the mic, or set **Sensitivity** to High |
+| It counts, but you see no flash | Your game is in exclusive fullscreen. Switch it to borderless windowed |
+| The model won't download | Check your internet, then click **Start listening** again |
 
 ## Features
 
